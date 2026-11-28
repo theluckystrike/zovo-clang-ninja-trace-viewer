@@ -1,0 +1,289 @@
+{
+  "name": "zovo-clang-ninja-trace-viewer",
+  "displayName": "Clang & Ninja Trace Viewer",
+  "description": "Inspect Clang -ftime-trace, compile_commands.json and .ninja_log build profiles offline: slow templates, heavy headers, unsafe flags and leaked secrets.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-clang-ninja-trace-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-clang-ninja-trace-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-clang-ninja-trace-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "clang",
+    "ftime-trace",
+    "ninja",
+    "compile-commands",
+    "cmake",
+    "cpp",
+    "build-profiler",
+    "llvm",
+    "compiler-flags",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-clangninja.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-clangninja.viewer",
+        "displayName": "Clang & Ninja Trace Viewer",
+        "selector": [
+          { "filenamePattern": "*.ftime-trace.json" },
+          { "filenamePattern": "*.time-trace.json" },
+          { "filenamePattern": "*.ninja_log" },
+          { "filenamePattern": ".ninja_log" },
+          { "filenamePattern": "compile_commands.json" },
+          { "filenamePattern": "*.compile_commands.json" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoClangNinja.openWith",
+        "title": "Open in Clang & Ninja Trace Viewer",
+        "category": "Clang & Ninja Trace Viewer",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "zovoClangNinja.openSample",
+        "title": "Open the Sample Clang Trace",
+        "category": "Clang & Ninja Trace Viewer"
+      },
+      {
+        "command": "zovoClangNinja.openWalkthrough",
+        "title": "Get Started",
+        "category": "Clang & Ninja Trace Viewer"
+      },
+      {
+        "command": "zovoClangNinja.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Clang & Ninja Trace Viewer"
+      },
+      {
+        "command": "zovoClangNinja.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Clang & Ninja Trace Viewer"
+      },
+      {
+        "command": "zovoClangNinja.auditClangNinja",
+        "title": "Audit Clang or Ninja trace (Pro, 1 free try)",
+        "category": "Clang & Ninja Trace Viewer"
+      },
+      {
+        "command": "zovoClangNinja.diffClangNinja",
+        "title": "Compare two build traces (Pro, 1 free try)",
+        "category": "Clang & Ninja Trace Viewer"
+      },
+      {
+        "command": "zovoClangNinja.exportClangNinjaInventory",
+        "title": "Export build trace inventory (Pro, 1 free try)",
+        "category": "Clang & Ninja Trace Viewer"
+      },
+      {
+        "command": "zovoClangNinja.zovoPro.auditClangNinja",
+        "title": "Zovo Pro: Audit Clang or Ninja trace"
+      },
+      {
+        "command": "zovoClangNinja.zovoPro.diffClangNinja",
+        "title": "Zovo Pro: Compare two build traces"
+      },
+      {
+        "command": "zovoClangNinja.zovoPro.exportClangNinjaInventory",
+        "title": "Zovo Pro: Export build trace inventory"
+      },
+      {
+        "command": "zovoClangNinja.zovoTitle.auditClangNinja",
+        "title": "Zovo Pro: Audit Clang or Ninja trace"
+      },
+      {
+        "command": "zovoClangNinja.zovoTitle.diffClangNinja",
+        "title": "Zovo Pro: Compare two build traces"
+      },
+      {
+        "command": "zovoClangNinja.zovoTitle.exportClangNinjaInventory",
+        "title": "Zovo Pro: Export build trace inventory"
+      },
+      {
+        "command": "zovoClangNinja.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoClangNinja.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoClangNinja.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoClangNinja.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoClangNinja.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoClangNinja.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoClangNinja.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoClangNinja.zovoTitle.auditClangNinja",
+          "when": "activeCustomEditorId == 'zovo-clangninja.viewer' && config.zovoClangNinja.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoClangNinja.zovoTitle.diffClangNinja",
+          "when": "activeCustomEditorId == 'zovo-clangninja.viewer' && config.zovoClangNinja.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoClangNinja.zovoTitle.exportClangNinjaInventory",
+          "when": "activeCustomEditorId == 'zovo-clangninja.viewer' && config.zovoClangNinja.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoClangNinja.openWith",
+          "when": "resourceFilename =~ /(\\.(ftime-trace\\.json|time-trace\\.json|ninja_log|compile_commands\\.json)|^compile_commands\\.json|^\\.ninja_log)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoClangNinja.zovoPro.auditClangNinja",
+          "when": "resourceFilename =~ /(\\.(ftime-trace\\.json|time-trace\\.json|ninja_log|compile_commands\\.json)|^compile_commands\\.json|^\\.ninja_log)$/i && !explorerResourceIsFolder && config.zovoClangNinja.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoClangNinja.zovoPro.diffClangNinja",
+          "when": "resourceFilename =~ /(\\.(ftime-trace\\.json|time-trace\\.json|ninja_log|compile_commands\\.json)|^compile_commands\\.json|^\\.ninja_log)$/i && !explorerResourceIsFolder && config.zovoClangNinja.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoClangNinja.zovoPro.exportClangNinjaInventory",
+          "when": "resourceFilename =~ /(\\.(ftime-trace\\.json|time-trace\\.json|ninja_log|compile_commands\\.json)|^compile_commands\\.json|^\\.ninja_log)$/i && !explorerResourceIsFolder && config.zovoClangNinja.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoClangNinja.auditClangNinja", "when": "config.zovoClangNinja.showProTools" },
+        { "command": "zovoClangNinja.diffClangNinja", "when": "config.zovoClangNinja.showProTools" },
+        { "command": "zovoClangNinja.exportClangNinjaInventory", "when": "config.zovoClangNinja.showProTools" },
+        { "command": "zovoClangNinja.zovoPro.auditClangNinja", "when": "false" },
+        { "command": "zovoClangNinja.zovoPro.diffClangNinja", "when": "false" },
+        { "command": "zovoClangNinja.zovoPro.exportClangNinjaInventory", "when": "false" },
+        { "command": "zovoClangNinja.zovoTitle.auditClangNinja", "when": "false" },
+        { "command": "zovoClangNinja.zovoTitle.diffClangNinja", "when": "false" },
+        { "command": "zovoClangNinja.zovoTitle.exportClangNinjaInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Clang & Ninja Trace Viewer",
+      "properties": {
+        "zovoClangNinja.maxFileMB": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "Clang -ftime-trace, compile_commands.json and .ninja_log files up to this size open in Clang & Ninja Trace Viewer."
+        },
+        "zovoClangNinja.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed compiler events, build targets and findings shown on one page."
+        },
+        "zovoClangNinja.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (build audit, trace diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoClangNinja.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Clang or Ninja trace files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoClangNinja.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.clangninja.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoClangNinja.start",
+        "title": "Get started with Clang & Ninja Trace Viewer",
+        "description": "Inspect Clang -ftime-trace, compile_commands.json and .ninja_log files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Clang or Ninja build trace",
+            "description": "Click any .ftime-trace.json, .ninja_log or compile_commands.json file in the Explorer, or run Open in Clang & Ninja Trace Viewer.\n[Open the sample Clang trace](command:zovoClangNinja.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Clang -ftime-trace.json file open in the viewer showing slow template instantiations, heavy headers, build stats and findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoClangNinja.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

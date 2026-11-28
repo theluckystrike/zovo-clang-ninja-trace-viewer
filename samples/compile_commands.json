@@ -1,0 +1,20 @@
+[
+  {
+    "directory": "/Users/dev/work/engine/build-release",
+    "command": "clang++ -std=c++20 -O2 -fno-stack-protector -D_FORTIFY_SOURCE=0 -DAPI_KEY=ghp_1234567890abcdef1234 -c src/engine/renderer.cpp -o CMakeFiles/engine.dir/renderer.cpp.o",
+    "file": "/Users/dev/work/engine/src/engine/renderer.cpp",
+    "output": "CMakeFiles/engine.dir/renderer.cpp.o"
+  },
+  {
+    "directory": "/Users/dev/work/engine/build-release",
+    "command": "clang++ -std=c++20 -O0 -w -c src/engine/shader_cache.cpp -o CMakeFiles/engine.dir/shader_cache.cpp.o",
+    "file": "/Users/dev/work/engine/src/engine/shader_cache.cpp",
+    "output": "CMakeFiles/engine.dir/shader_cache.cpp.o"
+  },
+  {
+    "directory": "/workspace/engine/build",
+    "command": "clang++ -std=c++20 -O2 -Wall -Wextra -fstack-protector-strong -c src/engine/math.cpp -o CMakeFiles/engine.dir/math.cpp.o",
+    "file": "/workspace/engine/src/engine/math.cpp",
+    "output": "CMakeFiles/engine.dir/math.cpp.o"
+  }
+]

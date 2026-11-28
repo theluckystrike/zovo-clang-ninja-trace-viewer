@@ -1,0 +1,5 @@
+# ninja log v5
+0	12400	1732704000	CMakeFiles/engine.dir/src/renderer.cpp.o	4c89a1f20b1e3d4c
+100	4800	1732704001	CMakeFiles/engine.dir/src/shader_cache.cpp.o	9a1f20b1e3d4c4c8
+200	1450	1732704002	CMakeFiles/engine.dir/src/math.cpp.o	e3d4c4c89a1f20b1
+12400	16900	1732704005	bin/engine_server	7f6e5d4c3b2a1908

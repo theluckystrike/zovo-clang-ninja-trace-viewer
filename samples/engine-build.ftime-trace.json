@@ -1,0 +1,13 @@
+{
+  "beginningOfTime": 1732704000000000,
+  "traceEvents": [
+    { "pid": 1, "tid": 1, "ph": "X", "ts": 0, "dur": 2450000, "name": "ExecuteCompiler", "args": { "detail": "src/engine/renderer.cpp" } },
+    { "pid": 1, "tid": 1, "ph": "X", "ts": 10000, "dur": 780000, "name": "InstantiateClass", "args": { "detail": "std::unordered_map<std::string, SceneNode<4096>>" } },
+    { "pid": 1, "tid": 1, "ph": "X", "ts": 800000, "dur": 640000, "name": "Source", "args": { "detail": "/Users/dev/work/engine/include/boost/asio/all.hpp" } },
+    { "pid": 1, "tid": 1, "ph": "X", "ts": 1460000, "dur": 310000, "name": "InstantiateFunction", "args": { "detail": "nlohmann::basic_json<>::parse<const char*>", "macro": "API_TOKEN=sk-live-9876543210abcdef" } },
+    { "pid": 1, "tid": 1, "ph": "X", "ts": 1800000, "dur": 420000, "name": "OptModule", "args": { "detail": "src/engine/renderer.cpp" } },
+    { "pid": 1, "tid": 1, "ph": "X", "ts": 2230000, "dur": 195000, "name": "CodeGen Function", "args": { "detail": "Renderer::submitFrame(CommandBuffer&)" } },
+    { "pid": 1, "tid": 2, "ph": "X", "ts": 0, "dur": 1730000, "name": "Total Frontend", "args": { "count": 1, "avg ms": 1730 } },
+    { "pid": 1, "tid": 2, "ph": "X", "ts": 0, "dur": 720000, "name": "Total Backend", "args": { "count": 1, "avg ms": 720 } }
+  ]
+}
